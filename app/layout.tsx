@@ -4,6 +4,8 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { UserProvider } from "@/context/UserContext";
+import { ClerkProvider } from "@clerk/nextjs";
+import { shadesOfPurple } from "@clerk/themes";
 
 const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -24,6 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    <ClerkProvider appearance={{baseTheme: shadesOfPurple}}>
     <html lang="en">
       <body
         className={`${poppins.className} antialiased`}
@@ -37,5 +40,6 @@ export default function RootLayout({
         </UserProvider>
       </body>
     </html>
+    </ClerkProvider>
   );
 }

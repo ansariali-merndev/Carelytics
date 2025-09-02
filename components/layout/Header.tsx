@@ -6,6 +6,7 @@ import { Button } from "../ui/button";
 import { useUser } from "@/context/UserContext";
 import { ContextTypes } from "@/types/UserContextTypes";
 import Link from "next/link";
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 
 export const Header = () => {
 
@@ -22,7 +23,16 @@ export const Header = () => {
           isDark ? <MdOutlineLightMode /> :
           <BsMoonStarsFill />}</Button>
 
-        <Button variant={"ghost"} className="bg-white/20 text-white border border-white/30 backdrop-blur-sm hover:bg-white/30 cursor-pointer">Sign In</Button>
+          <SignedOut>
+            <SignInButton mode="modal">
+              <Button  
+                variant={"ghost"}
+                className="bg-white/20 text-white border border-white/30 backdrop-blur-sm hover:bg-white/30 cursor-pointer">Sign In</Button>
+            </SignInButton>
+          </SignedOut>
+          <SignedIn>
+              <UserButton />
+          </SignedIn>
       </div>
     </header>
   );
