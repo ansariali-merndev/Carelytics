@@ -5,6 +5,7 @@ import { MdOutlineLightMode } from "react-icons/md";
 import { Button } from "../ui/button";
 import { useUser } from "@/context/UserContext";
 import { ContextTypes } from "@/types/UserContextTypes";
+import Link from "next/link";
 
 export const Header = () => {
 
@@ -12,7 +13,7 @@ export const Header = () => {
 
   return (
     <header className="bg-[#2563eb] text-white h-[12vh] flex justify-between items-center fixed w-full top-0 px-4 md:px-8">
-      <div>Carelytics Header</div>
+      <Link href={"/"} className="text-2xl tracking-wider font-bold text-gray-300">Carelytics</Link>
       <div className="flex items-center gap-6">
         <Button 
           onClick={handleToggle}
