@@ -9,24 +9,22 @@ export const Sidebar = () => {
     const pathname = usePathname();
 
     return (
-        <aside className="my-12">
-            <nav className="flex flex-col gap-4">
-                {
-                    Navbar.map((item, idx) => (
-                        <Link 
-                            key={`${item.label}-${idx}`} 
-                            href={item.href}
-                            className={`flex gap-2 items-center justify-start px-3 md:px-6 border border-blue-500 py-2 rounded-full cursor-pointer mx-8 
+      <aside className="py-12 min-h-90 z-30 md:bg-gray-200">
+        <nav className="flex flex-col gap-4">
+          {Navbar.map((item, idx) => (
+            <Link
+              key={`${item.label}-${idx}`}
+              href={item.href}
+              className={`flex gap-2 items-center justify-start px-3 md:px-6 border border-blue-500 py-2 rounded-full cursor-pointer mx-8 
                             transition-colors duration-150
                             ${pathname === item.href ? "bg-blue-500 text-zinc-100" : "bg-gray-100 text-neutral-700"}
                             `}
-                            >
-                                <item.icon />
-                                <span className="">{item.label}</span>
-                        </Link>
-                    ))
-                }
-            </nav>
-        </aside>
-    )
+            >
+              <item.icon />
+              <span className="">{item.label}</span>
+            </Link>
+          ))}
+        </nav>
+      </aside>
+    );
 }

@@ -25,7 +25,6 @@ export const Header = () => {
           isDark ? <MdOutlineLightMode /> :
           <BsMoonStarsFill />}</Button>
 
-
           <MobileNav />
 
           <SignedOut>

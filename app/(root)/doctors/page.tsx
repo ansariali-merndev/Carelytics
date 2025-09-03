@@ -1,7 +1,16 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Metadata } from "next";
 import doctor from "../../../data/doctor";
 import Image from "next/image";
-import d1 from "../../../assets/d2.jpeg";
+import d1 from "../../../assets/d1.jpeg";
+import { H1 } from "@/components/reusable/H1";
 
 export const metadata: Metadata = {
   title: "Doctors",
@@ -9,46 +18,45 @@ export const metadata: Metadata = {
 
 export default function Doctors() {
   return (
-    <section className="p-6">
-      <h2 className="text-2xl font-bold mb-6 text-gray-600 dark:text-zinc-200">Our Medical Experts</h2>
-      <ul className="grid grid-cols-1 gap-12 z-10">
+    <section className="w-full">
+      <H1 title="Trusted Carelytics Specialists" />
+
+      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {doctor.map((item, idx) => (
-          <li
-            key={`${item.id}-${idx}-${item.name}`}
-            className="p-4 border rounded-md flex items-center relative"
-          >
-            <Image
-              src={item.image || d1}
-              alt={item.name}
-              className="rounded-full object-cover w-16 h-16 md:w-32 md:h-32"
-              priority
-            />
-            <div className="px-6">
-                <h3 className="font-bold text-gray-600 dark:text-gray-400 text-sm md:text-xl">{item.name}</h3>
-                <p className="text-xs md:text-sm font-medium dark:text-gray-400">{item.specialization}</p>
-            </div>
-
-            <div className="hidden md:block px-6">
+          <li key={`${item.name}-${idx}`}>
+            <Card className="w-full">
+              <CardHeader>
+                <div className="overflow-hidden border border-red-600">
+                  <Image
+                    src={item.image || d1}
+                    alt="doctor"
+                    priority={true}
+                    width={500}
+                    height={300}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <CardTitle>{item.name}</CardTitle>
+                <CardDescription>{item.specialization}</CardDescription>
+              </CardHeader>
+              <CardContent>
                 <p>
-                    <span className="font-medium text-gray-600 dark:text-gray-400">Patients Treated:</span>{" "}
-                    {item.patientsTreated}
+                  <span>Experience: </span>
+                  {item.experience} years
                 </p>
                 <p>
-                    <span className="font-medium text-gray-600 dark:text-gray-400">Appointments Today:</span>{" "}
-                    {item.appointmentsToday}
-              </p>
-            </div>
-
-            <div className="text-xs md:text-base">
-                <p className="">
-                    <span className="font-medium text-gray-600 dark:text-gray-400">Experience: </span>
-                    {item.experience} years
+                  <span>Rating: </span>
+                  {item.rating}
                 </p>
-                <p>
-                    <span className="font-medium text-gray-600 dark:text-gray-400">Rating:</span> ⭐ {item.rating}
+              </CardContent>
+              <CardFooter>
+                <p
+                  className={`font-medium ${item.availability === "Available" ? "text-green-600" : "text-gray-600"}`}
+                >
+                  {item.availability}
                 </p>
-            </div>
-            <p className={`pl-6 font-medium absolute -top-5 right-0 ${item.availability === "Available" ? "text-green-600" : "text-neutral-800"}`}>{item.availability}</p>
+              </CardFooter>
+            </Card>
           </li>
         ))}
       </ul>
