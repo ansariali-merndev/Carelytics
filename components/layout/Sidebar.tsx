@@ -22,7 +22,7 @@ export const Sidebar = () => {
                             `}
                             >
                                 <item.icon />
-                                <span className="hidden md:inline-block">{item.label}</span>
+                                <span className="">{item.label}</span>
                         </Link>
                     ))
                 }
